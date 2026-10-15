@@ -418,6 +418,8 @@
 		return executeNoFormLockCheck(function()
 		{
 			formPr = formPr ? formPr : {};
+			if (undefined === formPr['required'])
+				formPr['required'] = true;
 			
 			let form = CreateCommonForm(formPr);
 			
@@ -543,6 +545,7 @@
 	
 	/**
 	 * Returns a collection of form roles.
+	 * @memberof ApiDocument
 	 * @since 9.0.0
 	 * @typeofeditors ["CDE", "CFE"]
 	 * @returns {ApiFormRoles}
